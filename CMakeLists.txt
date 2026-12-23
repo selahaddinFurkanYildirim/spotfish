@@ -115,4 +115,3 @@ install(TARGETS cutefish-spotlight cutefish-spotfish spotfish RUNTIME DESTINATIO
 install(FILES data/cutefish-spotlight.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES data/spotfish.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES data/icons/spotfish.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
-install(PROGRAMS tools/spotfish-shortcut.py DESTINATION ${CMAKE_INSTALL_BINDIR})

@@ -1,12 +1,8 @@
 #!/bin/bash
-# SpotFish: el lanzador y el atajo Win+Espacio.
+# SpotFish: el lanzador.
 #
 #   ./run.sh            abre/conmuta el lanzador
-#   ./run.sh --daemon   lo deja corriendo y escucha el atajo (opcional)
-#
-# El atajo lo sirve tools/spotfish-shortcut.py por D-Bus; ~/.config/autostart
-# lo arranca al iniciar sesión. Sin él, Win+Espacio no llega al lanzador
-# porque el compositor se queda con la tecla Super.
+#   ./run.sh --daemon   lo deja corriendo en segundo plano (opcional)
 
 cd "$(dirname "$0")/build" || exit 1
 

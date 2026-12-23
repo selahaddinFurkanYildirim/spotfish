@@ -91,35 +91,10 @@ Inside the window:
 | `Esc` | Close |
 | `Ctrl+C` | Copy the calculator result |
 
-## The Win+Space shortcut
+## Keyboard shortcuts
 
-On Wayland an application cannot take a global key while its window is closed:
-only the compositor can. Cutefish binds `Super+Space` to its own application
-list, and the shortcut service only accepts its built-in actions, so SpotFish
-cannot register an arbitrary one there.
-
-The launcher does two things about it:
-
-1. **While it is open**, it takes the key away from the compositor
-   (`removeAccelerator` on `toggle-app-list`) so `Super+Space` closes it again,
-   and restores it when it hides.
-2. **While it is closed**, an optional helper can hold the key:
-   `spotfish-setup-shortcut` installs and starts a small daemon that listens on
-   the keyboard device and calls SpotFish over D-Bus.
-
-```bash
-spotfish-setup-shortcut
-```
-
-That helper reads `/dev/input/event*`, so your user must be in the `input`
-group once:
-
-```bash
-sudo usermod -aG input "$USER"
-```
-
-and then log out and back in. Without that permission the helper exits and the
-shortcut simply does not fire; SpotFish itself works normally.
+SpotFish does not create, remove, or modify keyboard shortcuts. Use your
+desktop’s existing shortcut settings to launch `spotfish --toggle` if desired.
 
 ## Translations
 

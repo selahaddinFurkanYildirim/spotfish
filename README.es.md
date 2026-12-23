@@ -54,7 +54,6 @@ Compila e instala en `~/.local`:
 - `~/.local/share/applications/spotfish.desktop` — entrada del lanzador
 - `~/.local/share/icons/hicolor/scalable/apps/spotfish.svg` — el icono
 - `~/.local/share/locale/<idioma>/LC_MESSAGES/spotlight.mo` — traducciones
-- `~/.config/autostart/spotfish-daemon.desktop` — arranca el demonio al entrar
 
 ## Instalar en el sistema (root)
 
@@ -82,35 +81,10 @@ Dentro de la ventana:
 | `Esc` | Cerrar |
 | `Ctrl+C` | Copiar el resultado de la calculadora |
 
-## El atajo Win+Espacio
+## Atajos de teclado
 
-En Wayland una aplicación no puede capturar una tecla global con su ventana
-cerrada: solo el compositor puede. Cutefish tiene `Super+Espacio` asignado a su
-propia lista de aplicaciones, y su servicio de atajos solo acepta sus acciones
-predefinidas, así que SpotFish no puede registrar una acción propia.
-
-El lanzador hace dos cosas:
-
-1. **Mientras está abierto**, le quita la tecla al compositor
-   (`removeAccelerator` sobre `toggle-app-list`) para que `Super+Espacio` lo
-   cierre, y la devuelve al ocultarse.
-2. **Mientras está cerrado**, un ayudante opcional puede quedarse con la tecla:
-   `spotfish-setup-shortcut` instala y arranca un pequeño demonio que escucha
-   el teclado y llama a SpotFish por D-Bus.
-
-```bash
-spotfish-setup-shortcut
-```
-
-Ese ayudante lee `/dev/input/event*`, así que tu usuario debe estar en el grupo
-`input` una vez:
-
-```bash
-sudo usermod -aG input "$USER"
-```
-
-y después cerrar y volver a iniciar sesión. Sin ese permiso el ayudante termina
-y el atajo no se dispara; SpotFish funciona igual.
+SpotFish no crea, elimina ni modifica atajos de teclado. Si lo deseas, puedes
+configurar uno tú mismo en el escritorio para ejecutar `spotfish --toggle`.
 
 ## Traducciones
 

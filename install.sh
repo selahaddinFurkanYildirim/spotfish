@@ -1,9 +1,5 @@
 #!/bin/bash
-# Instala SpotFish en ~/.local: el lanzador, su .desktop, traducciones,
-# el hotkey Win+Espacio y los scripts de configuración.
-#
-# Funciona sin permisos de administrador, excepto para agregar al usuario al
-# grupo 'input' (necesario para que el hotkey global funcione).
+# Instala SpotFish en ~/.local: el lanzador, su .desktop y las traducciones.
 
 set -e
 
@@ -19,77 +15,22 @@ mkdir -p "$BIN" "$APPS" "$AUTOSTART" "$LOCALE"
 # Eliminate any daemon autostart created by a previous installation.
 # SpotFish is on-demand by default: it starts when invoked and exits on close.
 rm -f "$AUTOSTART/spotfish-daemon.desktop"
+rm -f "$AUTOSTART/spotfish-hotkey.desktop" "$AUTOSTART/spotfish-shortcut.desktop"
+rm -f "$BIN/spotfish-hotkey" "$BIN/spotfish-setup-shortcut" "$BIN/spotfish-shortcut.py"
 
 echo "Compilando SpotFish..."
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release >/dev/null
 cmake --build build -j"$(nproc)"
 
-echo "Compilando hotkey global (Win+Space)..."
-if ! gcc -o "$BIN/spotfish-hotkey" src/hotkey.c 2>/dev/null; then
-    echo "  aviso: no se pudo compilar el hotkey; el atajo global no estará disponible"
-fi
-
 echo "Instalando binarios en $BIN"
 install -m 755 build/spotfish "$BIN/spotfish"
 install -m 755 build/cutefish-spotfish "$BIN/cutefish-spotfish" 2>/dev/null || true
-install -m 755 tools/spotfish-shortcut.py "$BIN/spotfish-shortcut.py"
-
-
-
 # Script de toggle vía D-Bus
 cat > "$BIN/spotfish-toggle" <<'TOGGLE_EOF'
 #!/bin/sh
 dbus-send --session --dest=org.cutefish.Spotlight /Spotlight org.cutefish.Spotlight.Toggle >/dev/null 2>&1
 TOGGLE_EOF
 chmod +x "$BIN/spotfish-toggle"
-
-# Script de setup del atajo Win+Space
-cat > "$BIN/spotfish-setup-shortcut" <<'SETUP_EOF'
-#!/bin/sh
-echo "=== Configurando Win+Space para SpotFish ==="
-echo ""
-BIN="$HOME/.local/bin"
-AUTOSTART="$HOME/.config/autostart"
-
-echo "1. Quitando binding de Win+Space del compositor..."
-timeout 5 dbus-send --session --dest=org.cutefish.Shortcuts1 /org/cutefish/Shortcuts1 org.cutefish.Shortcuts1.removeAccelerator string:"toggle-app-list" uint32:32 uint32:8 2>/dev/null
-echo "   Hecho."
-echo ""
-echo "2. Iniciando hotkey daemon..."
-pkill -x spotfish-hotkey 2>/dev/null
-nohup "$BIN/spotfish-hotkey" >/tmp/spotfish-hotkey.log 2>&1 &
-sleep 1
-if pgrep -x spotfish-hotkey > /dev/null; then
-    echo "   Hotkey daemon iniciado (PID $(pgrep -x spotfish-hotkey))"
-else
-    echo "   ERROR: No se pudo iniciar. Ver /tmp/spotfish-hotkey.log"
-    echo "   Necesitas estar en el grupo 'input':"
-    echo "     sudo usermod -aG input \$USER"
-fi
-echo ""
-echo "3. Configurando autostart..."
-mkdir -p "$AUTOSTART"
-cat > "$AUTOSTART/spotfish-hotkey.desktop" <<EOF
-[Desktop Entry]
-Type=Application
-Name=SpotFish Hotkey
-Comment=Escucha Win+Space para abrir SpotFish
-Exec=$BIN/spotfish-hotkey
-Terminal=false
-Hidden=false
-NoDisplay=false
-X-GNOME-Autostart-enabled=true
-Categories=Utility;System;
-EOF
-echo "   Autostart: $AUTOSTART/spotfish-hotkey.desktop"
-echo ""
-echo "=== ¡Listo! Win+Space ahora abre SpotFish. ==="
-echo ""
-echo "Si el hotkey no funciona, ejecuta una vez (requiere sudo):"
-echo "  sudo usermod -aG input \$USER"
-echo "Y cierra sesión / vuelve a entrar."
-SETUP_EOF
-chmod +x "$BIN/spotfish-setup-shortcut"
 
 # Instalar traducciones (i18n): todos los idiomas de po/*.po
 echo ""
@@ -124,10 +65,7 @@ echo "Para usarlo ahora, sin reiniciar la sesión:"
 echo "  $BIN/spotfish --daemon &"
 echo "  $BIN/spotfish-toggle        # Abrir/cerrar SpotFish"
 echo ""
-echo "Para configurar Win+Space como atajo global:"
-echo "  $BIN/spotfish-setup-shortcut"
-echo ""
 echo "Idiomas soportados: inglés, francés, español, turco"
 echo "  (el idioma se detecta automáticamente de LANG/LC_MESSAGES)"
 echo ""
-echo "Abre el lanzador con Win+Espacio o ejecutando: $BIN/spotfish"
+echo "Abre el lanzador ejecutando: $BIN/spotfish"
