@@ -10,7 +10,7 @@
 namespace spotlight {
 
 // Traductor basado en GNU gettext.
-// Soporta: inglés (en_US), francés (fr_FR), español (es_ES).
+// Soporta los catálogos disponibles en po/, incluidos turco (tr_TR).
 // Instala los archivos .mo en $prefix/share/locale/<lang>/LC_MESSAGES/
 class Translator
 {

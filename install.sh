@@ -16,6 +16,10 @@ LOCALE="$HOME/.local/share/locale"
 
 mkdir -p "$BIN" "$APPS" "$AUTOSTART" "$LOCALE"
 
+# Eliminate any daemon autostart created by a previous installation.
+# SpotFish is on-demand by default: it starts when invoked and exits on close.
+rm -f "$AUTOSTART/spotfish-daemon.desktop"
+
 echo "Compilando SpotFish..."
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release >/dev/null
 cmake --build build -j"$(nproc)"
@@ -111,20 +115,6 @@ mkdir -p "$ICONSDIR"
 install -m 644 data/icons/spotfish.svg "$ICONSDIR/spotfish.svg"
 gtk-update-icon-cache -f -t "$HOME/.local/share/icons/hicolor" >/dev/null 2>&1 || true
 
-# El .desktop del daemon de autostart
-cat > "$AUTOSTART/spotfish-daemon.desktop" <<EOF
-[Desktop Entry]
-Type=Application
-Name=SpotFish Daemon
-Comment=SpotFish launcher daemon
-Exec=$BIN/spotfish --daemon
-Terminal=false
-Hidden=false
-NoDisplay=false
-X-GNOME-Autostart-enabled=true
-Categories=Utility;System;
-EOF
-
 echo
 echo "=============================================="
 echo "  SpotFish instalado en ~/.local"
@@ -137,7 +127,7 @@ echo ""
 echo "Para configurar Win+Space como atajo global:"
 echo "  $BIN/spotfish-setup-shortcut"
 echo ""
-echo "Idiomas soportados: inglés, francés, español"
+echo "Idiomas soportados: inglés, francés, español, turco"
 echo "  (el idioma se detecta automáticamente de LANG/LC_MESSAGES)"
 echo ""
 echo "Abre el lanzador con Win+Espacio o ejecutando: $BIN/spotfish"

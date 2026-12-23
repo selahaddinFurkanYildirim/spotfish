@@ -28,7 +28,9 @@ msgid "Open location"
 msgstr "Abrir ubicación"
 
 msgid "Show %d more…"
-msgstr "Ver %d más…"
+msgid_plural "Show %d more…"
+msgstr[0] "Ver %d más…"
+msgstr[1] "Ver %d más…"
 
 msgid "No results found"
 msgstr "Sin resultados"

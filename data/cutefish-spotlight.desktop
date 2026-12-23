@@ -2,13 +2,16 @@
 Type=Application
 Name=Spotlight
 Name[es]=Spotlight
+Name[tr]=Spotlight
 GenericName=Application and File Launcher
 GenericName[es]=Lanzador de aplicaciones y archivos
+GenericName[tr]=Uygulama ve dosya başlatıcı
 Comment=Search applications, files, and evaluate calculations
 Comment[es]=Busca aplicaciones, archivos y realiza cálculos
+Comment[tr]=Uygulama ve dosya arayın, hesaplamaları değerlendirin
 Icon=spotfish
 Exec=cutefish-spotlight --toggle
 Terminal=false
 Categories=Utility;System;
-Keywords=search;launcher;spotlight;calculator;apps;files;buscar;lanzador;calculadora;
+Keywords=search;launcher;spotlight;calculator;apps;files;buscar;lanzador;calculadora;ara;başlatıcı;hesap makinesi;
 StartupNotify=false

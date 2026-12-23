@@ -1,5 +1,7 @@
 # SpotFish
 
+[Türkçe](README.tr.md) | [Español](README.es.md)
+
 A native Spotlight-style launcher for **Cutefish OS**: search applications and
 files, do inline calculations, and open anything without leaving the keyboard.
 It is drawn with the same glass material as the Cutefish dock, so it looks like
@@ -22,7 +24,7 @@ part of the desktop rather than another window.
 - **Animated** — fades and scales in and out, and springs smoothly when it
   grows or shrinks.
 - **Localised** — English, Spanish, French, German, Italian, Portuguese,
-  Russian, Chinese (simplified and traditional).
+  Russian, Turkish, Chinese (simplified and traditional).
 
 ## Requirements
 
@@ -58,7 +60,7 @@ It builds, then installs into `~/.local`:
 - `~/.local/share/applications/spotfish.desktop` — the launcher entry
 - `~/.local/share/icons/hicolor/scalable/apps/spotfish.svg` — the icon
 - `~/.local/share/locale/<lang>/LC_MESSAGES/spotlight.mo` — translations
-- `~/.config/autostart/spotfish-daemon.desktop` — starts the daemon at login
+- No background daemon is installed or started automatically
 
 ## Install (system, as root)
 
@@ -74,6 +76,9 @@ spotfish --show       # show
 spotfish --hide       # hide
 spotfish --daemon     # stay resident, waiting for D-Bus calls
 ```
+
+By default SpotFish starts on demand and exits when its window closes. The
+optional `--daemon` mode keeps it resident for integrations that need it.
 
 Inside the window:
 

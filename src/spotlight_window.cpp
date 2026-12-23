@@ -1057,7 +1057,7 @@ void SpotlightWindow::rebuildResultViews()
         // "Show more" for apps
         if (!m_showAllApps && m_results.apps.size() > static_cast<size_t>(kMaxCollapsedResults)) {
             const size_t remaining = m_results.apps.size() - kMaxCollapsedResults;
-            std::string moreText = TRN("Show %d more…", "Ver %d más…", remaining);
+            std::string moreText = TRN("Show %d more…", "Show %d more…", remaining);
             char buf[64];
             snprintf(buf, sizeof(buf), moreText.c_str(), static_cast<int>(remaining));
             moreText = buf;
@@ -1140,7 +1140,7 @@ void SpotlightWindow::rebuildResultViews()
         // "Show more" for files
         if (!m_showAllFiles && m_results.files.size() > static_cast<size_t>(kMaxCollapsedResults)) {
             const size_t remaining = m_results.files.size() - kMaxCollapsedResults;
-            std::string moreText = TRN("Show %d more…", "Ver %d más…", remaining);
+            std::string moreText = TRN("Show %d more…", "Show %d more…", remaining);
             char buf[64];
             snprintf(buf, sizeof(buf), moreText.c_str(), static_cast<int>(remaining));
             moreText = buf;
